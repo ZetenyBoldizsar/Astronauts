@@ -1,20 +1,52 @@
-with open('astronauts.csv', 'r') as forrasfajl:
-    sorok = forrasfajl.readlines()
-    birth_date_months = []
+def beolvas():
+    with open('astronauts.csv', 'r') as forrasfajl:
+        sorok = forrasfajl.readlines()
+    return sorok
+
+
+def honapot_hozzaad(sorok):
+    mennyien_havonta = [[], [], [], [], [], [], [], [], [], [], [], []]
     for sor in sorok:
-        birth_date = sor.strip().split(',')[4].split('/')
-        birth_date_month = birth_date[0]
-        birth_date_months.append(birth_date_month)
-    del(birth_date_months[0])
-    born_in_jan = birth_date_months.count(1)
-    born_in_feb = birth_date_months.count(2)
-    born_in_march = birth_date_months.count(3)
-    born_in_april = birth_date_months.count(4)
-    born_in_may = birth_date_months.count(5)
-    born_in_june = birth_date_months.count(6)
-    born_in_july = birth_date_months.count(7)
-    born_in_august = birth_date_months.count(8)
-    born_in_september = birth_date_months.count(9)
-    born_in_october = birth_date_months.count(10)
-    born_in_november = birth_date_months.count(11)
-    born_in_december = birth_date_months.count(12)
+        if sor.strip().split(',')[4].split('/')[0] == '1':
+            mennyien_havonta[0].append('január')
+        elif sor.strip().split(',')[4].split('/')[0] == '2':
+            mennyien_havonta[1].append('február')
+        elif sor.strip().split(',')[4].split('/')[0] == '3':
+            mennyien_havonta[2].append('március')
+        elif sor.strip().split(',')[4].split('/')[0] == '4':
+            mennyien_havonta[3].append('április')
+        elif sor.strip().split(',')[4].split('/')[0] == '5':
+            mennyien_havonta[4].append('május')
+        elif sor.strip().split(',')[4].split('/')[0] == '6':
+            mennyien_havonta[5].append('június')
+        elif sor.strip().split(',')[4].split('/')[0] == '7':
+            mennyien_havonta[6].append('július')
+        elif sor.strip().split(',')[4].split('/')[0] == '8':
+            mennyien_havonta[7].append('augusztus')
+        elif sor.strip().split(',')[4].split('/')[0] == '9':
+            mennyien_havonta[8].append('szeptember')
+        elif sor.strip().split(',')[4].split('/')[0] == '10':
+            mennyien_havonta[9].append('október')
+        elif sor.strip().split(',')[4].split('/')[0] == '11':
+            mennyien_havonta[10].append('november')
+        else:
+            mennyien_havonta[11].append('december')
+    return mennyien_havonta
+
+
+def main():
+    sorok = beolvas()
+    mennyien_havonta = honapot_hozzaad(sorok)
+    mennyien_havonta.sort(key=len)
+    print(f'A leggyakoribb születési hónap az a(z) {mennyien_havonta[11][0]}. '
+          f'Az űrhajósok {len(mennyien_havonta[11]) / len(sorok) * 100:.1f}%-a'
+          f' született ebben a hónapban.')
+    print(f'A 2. leggyakoribb születési hónap az a(z) {mennyien_havonta[10][0]}. '
+          f'Az űrhajósok {len(mennyien_havonta[10]) / len(sorok) * 100:.1f}%-a '
+          f'született ebben a hónapban.')
+    print(f'A 3. leggyakoribb születési hónap az a(z) {mennyien_havonta[9][0]}. '
+          f'Az űrhajósok {len(mennyien_havonta[9]) / len(sorok) * 100:.1f}%-a '
+          f'született ebben a hónapban.')
+
+
+main()
